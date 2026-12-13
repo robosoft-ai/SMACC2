@@ -42,7 +42,14 @@ target_link_libraries(${PROJECT_NAME}_node
   ${Boost_LIBRARIES}
 )
 
-ament_target_dependencies(${PROJECT_NAME}_node ${THIS_PACKAGE_INCLUDE_DEPENDS})
+target_include_directories(${PROJECT_NAME}_node PUBLIC
+  ${ros_timer_client_INCLUDE_DIRS}
+  ${smacc2_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}_node
+  ${ros_timer_client_LIBRARIES}
+  ${smacc2_LIBRARIES}
+  ${geometry_msgs_TARGETS}
+  tf2_geometry_msgs::tf2_geometry_msgs)
 
 install(
   DIRECTORY include/

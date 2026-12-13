@@ -38,7 +38,12 @@ set_source_files_properties(
   COMPILE_FLAGS "-Wno-unused-parameter"
 )
 
-ament_target_dependencies(smacc2 ${dependencies})
+target_include_directories(smacc2 PUBLIC ${smacc2_msgs_INCLUDE_DIRS})
+target_link_libraries(smacc2
+  rclcpp::rclcpp
+  ${smacc2_msgs_LIBRARIES}
+  rclcpp_action::rclcpp_action
+  tracetools::tracetools)
 target_link_libraries(smacc2
   ${Boost_LIBRARIES}
   ${LTTNGUST_LIBRARIES}

@@ -24,7 +24,12 @@ include_directories(include)
 add_library(${PROJECT_NAME} SHARED
             src/${PROJECT_NAME}/cl_multirole_sensor.cpp)
 
-ament_target_dependencies(${PROJECT_NAME} ${dependencies})
+target_include_directories(${PROJECT_NAME} PUBLIC
+  ${smacc2_INCLUDE_DIRS}
+  ${smacc2_msgs_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}
+  ${smacc2_LIBRARIES}
+  ${smacc2_msgs_LIBRARIES})
 
 ament_export_include_directories(include)
 ament_export_libraries(${PROJECT_NAME})

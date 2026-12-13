@@ -79,8 +79,21 @@ add_library(${PROJECT_NAME} SHARED
   src/${PROJECT_NAME}/components/slam_toolbox/cp_slam_toolbox.cpp
 )
 
-ament_target_dependencies(${PROJECT_NAME}
-                          ${dependencies})
+target_include_directories(${PROJECT_NAME} PUBLIC
+  ${smacc2_INCLUDE_DIRS}
+  ${yaml_cpp_vendor_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}
+  ${smacc2_LIBRARIES}
+  ${std_srvs_TARGETS}
+  ${std_msgs_TARGETS}
+  ${nav2_msgs_TARGETS}
+  tf2::tf2
+  tf2_ros::tf2_ros
+  angles::angles
+  ${yaml_cpp_vendor_LIBRARIES}
+  tf2_geometry_msgs::tf2_geometry_msgs
+  ${bond_TARGETS}
+  ${slam_toolbox_TARGETS})
 
 target_link_libraries(${PROJECT_NAME})
 

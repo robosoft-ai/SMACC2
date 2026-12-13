@@ -50,9 +50,11 @@ target_link_libraries(
   ${keyboard_client_LIBRARIES}
   ${eg_conditional_generator_LIBRARIES})
 
-ament_target_dependencies(temperature_sensor_node smacc2)
+target_include_directories(temperature_sensor_node PUBLIC ${smacc2_INCLUDE_DIRS})
+target_link_libraries(temperature_sensor_node ${smacc2_LIBRARIES})
 
-ament_target_dependencies(${PROJECT_NAME}_node smacc2)
+target_include_directories(${PROJECT_NAME}_node PUBLIC ${smacc2_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}_node ${smacc2_LIBRARIES})
 
 ament_package()
 

@@ -28,7 +28,8 @@ add_library(${PROJECT_NAME}
   src/${PROJECT_NAME}/cb_timer_countdown_once.cpp
 )
 target_link_libraries(${PROJECT_NAME} SHARED ${Boost_LIBRARIES} smacc2)
-ament_target_dependencies(${PROJECT_NAME} smacc2)
+target_include_directories(${PROJECT_NAME} PUBLIC ${smacc2_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} ${smacc2_LIBRARIES})
 
 ament_export_include_directories(include)
 ament_export_dependencies(smacc2 Boost)
