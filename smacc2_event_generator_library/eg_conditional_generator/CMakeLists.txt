@@ -21,7 +21,8 @@ include_directories(include)
 add_library(${PROJECT_NAME} SHARED
             src/eg_conditional_generator/eg_conditional_generator.cpp)
 
-ament_target_dependencies(${PROJECT_NAME} ${dependencies})
+target_include_directories(${PROJECT_NAME} PUBLIC ${smacc2_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} ${smacc2_LIBRARIES})
 
 ament_export_include_directories(include)
 ament_export_libraries(${PROJECT_NAME})

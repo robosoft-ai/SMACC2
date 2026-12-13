@@ -45,7 +45,22 @@ include_directories(include
 
 add_executable(${PROJECT_NAME}_node src/sm_advanced_recovery_1_node.cpp)
 
-ament_target_dependencies(${PROJECT_NAME}_node ${dependencies})
+target_include_directories(${PROJECT_NAME}_node PUBLIC
+  ${smacc2_INCLUDE_DIRS}
+  ${multirole_sensor_client_INCLUDE_DIRS}
+  ${sr_all_events_go_INCLUDE_DIRS}
+  ${ros_timer_client_INCLUDE_DIRS}
+  ${keyboard_client_INCLUDE_DIRS}
+  ${ros_publisher_client_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}_node
+  rclcpp::rclcpp
+  ${smacc2_LIBRARIES}
+  ${std_msgs_TARGETS}
+  ${multirole_sensor_client_LIBRARIES}
+  ${sr_all_events_go_LIBRARIES}
+  ${ros_timer_client_LIBRARIES}
+  ${keyboard_client_LIBRARIES}
+  ${ros_publisher_client_LIBRARIES})
 ament_export_include_directories(include)
 
 target_link_libraries(${PROJECT_NAME}_node

@@ -37,9 +37,24 @@ set(dependencies
 
 add_executable(${PROJECT_NAME}_node src/sm_three_some_node.cpp)
 target_include_directories(${PROJECT_NAME}_node PUBLIC include)
-ament_target_dependencies(${PROJECT_NAME}_node
-  ${dependencies}
-)
+target_include_directories(${PROJECT_NAME}_node PUBLIC
+  ${smacc2_INCLUDE_DIRS}
+  ${smacc2_msgs_INCLUDE_DIRS}
+  ${multirole_sensor_client_INCLUDE_DIRS}
+  ${sr_all_events_go_INCLUDE_DIRS}
+  ${ros_timer_client_INCLUDE_DIRS}
+  ${keyboard_client_INCLUDE_DIRS}
+  ${ros_publisher_client_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}_node
+  ${smacc2_LIBRARIES}
+  ${std_msgs_TARGETS}
+  ${smacc2_msgs_LIBRARIES}
+  ${multirole_sensor_client_LIBRARIES}
+  ${sr_all_events_go_LIBRARIES}
+  ${ros_timer_client_LIBRARIES}
+  ${keyboard_client_LIBRARIES}
+  ${ros_publisher_client_LIBRARIES}
+  rclcpp::rclcpp)
 target_link_libraries(${PROJECT_NAME}_node
   ${Boost_LIBRARIES}
 )

@@ -23,7 +23,8 @@ include_directories(include)
 add_library(${PROJECT_NAME}
             src/${PROJECT_NAME}/sr_event_countdown.cpp)
 
-ament_target_dependencies(${PROJECT_NAME} ${dependencies})
+target_include_directories(${PROJECT_NAME} PUBLIC ${smacc2_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} ${smacc2_LIBRARIES})
 
 ament_export_dependencies(${dependencies})
 ament_export_include_directories(include)

@@ -36,7 +36,14 @@ include_directories(include)
 add_library(${PROJECT_NAME} SHARED
             src/${PROJECT_NAME}/common.cpp)
 
-ament_target_dependencies(${PROJECT_NAME} ${dependencies})
+target_link_libraries(${PROJECT_NAME}
+  angles::angles
+  ${geometry_msgs_TARGETS}
+  ${nav_msgs_TARGETS}
+  rclcpp::rclcpp
+  tf2::tf2
+  tf2_geometry_msgs::tf2_geometry_msgs
+  rclcpp_lifecycle::rclcpp_lifecycle)
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 
 ament_export_include_directories(include)

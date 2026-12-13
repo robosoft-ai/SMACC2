@@ -45,8 +45,18 @@ add_library(${PROJECT_NAME} SHARED
 target_compile_definitions(${PROJECT_NAME} PUBLIC "PLUGINLIB__DISABLE_BOOST_FUNCTIONS")
 pluginlib_export_plugin_description_file(nav2_core bgp_plugin.xml)
 
-ament_target_dependencies(${PROJECT_NAME}
-  ${dependencies})
+target_include_directories(${PROJECT_NAME} PUBLIC ${forward_global_planner_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}
+  nav2_core::nav2_core
+  ${nav_msgs_TARGETS}
+  ${nav2_costmap_2d_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${visualization_msgs_TARGETS}
+  tf2::tf2
+  pluginlib::pluginlib
+  ${forward_global_planner_LIBRARIES}
+  angles::angles
+  ${nav_2d_utils_TARGETS})
 
 ament_export_include_directories(include)
 ament_export_libraries(${PROJECT_NAME})

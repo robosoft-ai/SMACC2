@@ -40,7 +40,14 @@ target_link_libraries(${PROJECT_NAME}_node
   ${move_group_interface_client_LIBRARIES}
 )
 
-ament_target_dependencies(${PROJECT_NAME}_node ${THIS_PACKAGE_INCLUDE_DEPENDS})
+target_include_directories(${PROJECT_NAME}_node PUBLIC
+  ${ros_timer_client_INCLUDE_DIRS}
+  ${smacc2_INCLUDE_DIRS}
+  ${move_group_interface_client_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}_node
+  ${ros_timer_client_LIBRARIES}
+  ${smacc2_LIBRARIES}
+  ${move_group_interface_client_LIBRARIES})
 
 install(
   DIRECTORY include/

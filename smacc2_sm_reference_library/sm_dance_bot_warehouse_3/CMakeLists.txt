@@ -60,14 +60,74 @@ add_executable(${PROJECT_NAME}_node
 add_executable(temperature_sensor_node_${PROJECT_NAME} servers/temperature_sensor_node/src/temperature_sensor_node.cpp)
 add_executable(led_action_server_node_${PROJECT_NAME} servers/led_action_server/src/led_action_server_node.cpp)
 
-ament_target_dependencies(${PROJECT_NAME}_node ${dependencies})
+target_include_directories(${PROJECT_NAME}_node PUBLIC
+  ${smacc2_INCLUDE_DIRS}
+  ${nav2z_client_INCLUDE_DIRS}
+  ${ros_publisher_client_INCLUDE_DIRS}
+  ${multirole_sensor_client_INCLUDE_DIRS}
+  ${sr_all_events_go_INCLUDE_DIRS}
+  ${sr_event_countdown_INCLUDE_DIRS}
+  ${sr_conditional_INCLUDE_DIRS}
+  ${ros_timer_client_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}_node
+  ${smacc2_LIBRARIES}
+  ${std_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${nav2z_client_LIBRARIES}
+  ${ros_publisher_client_LIBRARIES}
+  ${multirole_sensor_client_LIBRARIES}
+  ${sr_all_events_go_LIBRARIES}
+  ${sr_event_countdown_LIBRARIES}
+  ${sr_conditional_LIBRARIES}
+  ${ros_timer_client_LIBRARIES}
+  ${visualization_msgs_TARGETS})
 target_link_libraries(${PROJECT_NAME}_node ${Boost_LIBS} ${PROJECT_NAME}__rosidl_typesupport_cpp)
 
-ament_target_dependencies(led_action_server_node_${PROJECT_NAME} ${dependencies})
+target_include_directories(led_action_server_node_${PROJECT_NAME} PUBLIC
+  ${smacc2_INCLUDE_DIRS}
+  ${nav2z_client_INCLUDE_DIRS}
+  ${ros_publisher_client_INCLUDE_DIRS}
+  ${multirole_sensor_client_INCLUDE_DIRS}
+  ${sr_all_events_go_INCLUDE_DIRS}
+  ${sr_event_countdown_INCLUDE_DIRS}
+  ${sr_conditional_INCLUDE_DIRS}
+  ${ros_timer_client_INCLUDE_DIRS})
+target_link_libraries(led_action_server_node_${PROJECT_NAME}
+  ${smacc2_LIBRARIES}
+  ${std_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${nav2z_client_LIBRARIES}
+  ${ros_publisher_client_LIBRARIES}
+  ${multirole_sensor_client_LIBRARIES}
+  ${sr_all_events_go_LIBRARIES}
+  ${sr_event_countdown_LIBRARIES}
+  ${sr_conditional_LIBRARIES}
+  ${ros_timer_client_LIBRARIES}
+  ${visualization_msgs_TARGETS})
 set_target_properties(led_action_server_node_${PROJECT_NAME} PROPERTIES OUTPUT_NAME "led_action_server_node")
 target_link_libraries(led_action_server_node_${PROJECT_NAME} ${Boost_LIBS} ${PROJECT_NAME}__rosidl_typesupport_cpp)
 
-ament_target_dependencies(temperature_sensor_node_${PROJECT_NAME} ${dependencies})
+target_include_directories(temperature_sensor_node_${PROJECT_NAME} PUBLIC
+  ${smacc2_INCLUDE_DIRS}
+  ${nav2z_client_INCLUDE_DIRS}
+  ${ros_publisher_client_INCLUDE_DIRS}
+  ${multirole_sensor_client_INCLUDE_DIRS}
+  ${sr_all_events_go_INCLUDE_DIRS}
+  ${sr_event_countdown_INCLUDE_DIRS}
+  ${sr_conditional_INCLUDE_DIRS}
+  ${ros_timer_client_INCLUDE_DIRS})
+target_link_libraries(temperature_sensor_node_${PROJECT_NAME}
+  ${smacc2_LIBRARIES}
+  ${std_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${nav2z_client_LIBRARIES}
+  ${ros_publisher_client_LIBRARIES}
+  ${multirole_sensor_client_LIBRARIES}
+  ${sr_all_events_go_LIBRARIES}
+  ${sr_event_countdown_LIBRARIES}
+  ${sr_conditional_LIBRARIES}
+  ${ros_timer_client_LIBRARIES}
+  ${visualization_msgs_TARGETS})
 set_target_properties(temperature_sensor_node_${PROJECT_NAME} PROPERTIES OUTPUT_NAME "temperature_sensor_node")
 
 ament_export_include_directories(include)

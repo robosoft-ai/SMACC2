@@ -55,8 +55,16 @@ add_library(${PROJECT_NAME}
 
 target_link_libraries(${PROJECT_NAME} ${YAML_CPP_LIBRARIES})
 
-ament_target_dependencies(${PROJECT_NAME}
-                          ${dependencies})
+target_include_directories(${PROJECT_NAME} PUBLIC
+  ${smacc2_INCLUDE_DIRS}
+  ${yaml_cpp_vendor_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME}
+  ${moveit_ros_planning_interface_TARGETS}
+  tf2::tf2
+  tf2_ros::tf2_ros
+  ${smacc2_LIBRARIES}
+  tf2_geometry_msgs::tf2_geometry_msgs
+  ${yaml_cpp_vendor_LIBRARIES})
 
 ament_export_include_directories(include)
 ament_export_libraries(${PROJECT_NAME})
